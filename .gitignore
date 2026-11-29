@@ -1,0 +1,12 @@
+# PYTHON / JUPYTER
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / EDITORS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
