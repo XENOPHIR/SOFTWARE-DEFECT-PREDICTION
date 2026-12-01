@@ -1,0 +1,614 @@
+{
+ "rows_raw": 10885,
+ "rows_clean": 8911,
+ "defect_rate_raw": 0.1934772622875517,
+ "defect_rate_clean": 0.22522724722253396,
+ "duplicates": 1973,
+ "n_train": 5346,
+ "n_val": 1782,
+ "n_test": 1783,
+ "test_defective": 402,
+ "baselines_cv": {
+  "Dummy (prior)": {
+   "PR-AUC": 0.22521511063707017,
+   "ROC-AUC": 0.5,
+   "recall": 0.0,
+   "precision": 0.0,
+   "F2": 0.0,
+   "PR-AUC sd": 0.0004051958194631969
+  },
+  "McCabe v(g) > 10": {
+   "PR-AUC": 0.37618954839871244,
+   "ROC-AUC": 0.6433755627585653,
+   "recall": 0.31065698478561554,
+   "precision": 0.4126609878924247,
+   "F2": 0.3267006078214565,
+   "PR-AUC sd": 0.015845210374505266
+  },
+  "Logistic regression": {
+   "PR-AUC": 0.432051842773448,
+   "ROC-AUC": 0.6919938895740321,
+   "recall": 0.1337033195020747,
+   "precision": 0.6214323895143022,
+   "F2": 0.15855920099856696,
+   "PR-AUC sd": 0.027640174595292822
+  }
+ },
+ "models_cv": {
+  "Logistic regression": {
+   "PR-AUC": 0.432051842773448,
+   "PR-AUC sd": 0.027640174595292822
+  },
+  "Naive Bayes": {
+   "PR-AUC": 0.4093237944050222,
+   "PR-AUC sd": 0.021244165565083392
+  },
+  "k-NN (k = 15)": {
+   "PR-AUC": 0.38350116282399804,
+   "PR-AUC sd": 0.01899300741801051
+  },
+  "SVM, linear kernel": {
+   "PR-AUC": 0.32345952967580266,
+   "PR-AUC sd": 0.046868628670836354
+  },
+  "SVM, RBF kernel": {
+   "PR-AUC": 0.39637041124265293,
+   "PR-AUC sd": 0.019005756542847894
+  },
+  "Decision tree (depth 5)": {
+   "PR-AUC": 0.3659565451360725,
+   "PR-AUC sd": 0.014837536355082922
+  },
+  "Random forest": {
+   "PR-AUC": 0.4343916427836506,
+   "PR-AUC sd": 0.019889584226842102
+  },
+  "Gradient boosting": {
+   "PR-AUC": 0.4059175088499803,
+   "PR-AUC sd": 0.018922497269817828
+  }
+ },
+ "tuned": {
+  "Random forest": {
+   "CV default": 0.4343916427836506,
+   "CV tuned": 0.4363651884755816,
+   "sd": 0.0222747179762616,
+   "gain": 0.001973545691930978,
+   "validation": 0.4298775253906845,
+   "CV - val": 0.006487663084897066,
+   "val ROC-AUC": 0.7149911246503582,
+   "search s": 80.09702840799991,
+   "best parameters": "max_depth=12, max_features=0.5, min_samples_leaf=7"
+  },
+  "Logistic regression": {
+   "CV default": 0.432051842773448,
+   "CV tuned": 0.43191243056675405,
+   "sd": 0.02502045974574298,
+   "gain": -0.00013941220669394516,
+   "validation": 0.41665639910237534,
+   "CV - val": 0.015256031464378705,
+   "val ROC-AUC": 0.7032175173940601,
+   "search s": 2.7841606160000083,
+   "best parameters": "C=1.27, l1_ratio=0.44"
+  },
+  "Gradient boosting": {
+   "CV default": 0.4059175088499803,
+   "CV tuned": 0.4268839327099923,
+   "sd": 0.02353714589502917,
+   "gain": 0.020966423860012018,
+   "validation": 0.42457677954175443,
+   "CV - val": 0.0023071531682378743,
+   "val ROC-AUC": 0.7055948109451209,
+   "search s": 20.96265843799938,
+   "best parameters": "l2_regularization=0.0576, learning_rate=0.0151, max_iter=313, max_leaf_nodes=50, min_samples_leaf=44"
+  },
+  "k-NN": {
+   "CV default": 0.38350116282399804,
+   "CV tuned": 0.41312204498938077,
+   "sd": 0.012766264208214579,
+   "gain": 0.029620882165382723,
+   "validation": 0.42020256052486255,
+   "CV - val": -0.0070805155354817795,
+   "val ROC-AUC": 0.696683345943613,
+   "search s": 5.931984968000052,
+   "best parameters": "n_neighbors=126, p=1, weights=uniform"
+  },
+  "Naive Bayes": {
+   "CV default": 0.4093237944050222,
+   "CV tuned": 0.40941913890873316,
+   "sd": 0.01903058292575668,
+   "gain": 9.534450371095904e-05,
+   "validation": 0.39201037772731634,
+   "CV - val": 0.01740876118141682,
+   "val ROC-AUC": 0.6788920168803191,
+   "search s": 0.8439914850000605,
+   "best parameters": "var_smoothing=0.000314"
+  },
+  "SVM, RBF kernel": {
+   "CV default": 0.39637041124265293,
+   "CV tuned": 0.4088445904158625,
+   "sd": 0.013804014486354764,
+   "gain": 0.012474179173209587,
+   "validation": 0.3981946999289072,
+   "CV - val": 0.010649890486955305,
+   "val ROC-AUC": 0.6531471827310795,
+   "search s": 28.311903792000066,
+   "best parameters": "C=0.315, gamma=0.635"
+  },
+  "Decision tree": {
+   "CV default": 0.3659565451360725,
+   "CV tuned": 0.3828722904295003,
+   "sd": 0.0223760993626384,
+   "gain": 0.016915745293427764,
+   "validation": 0.37940140583151305,
+   "CV - val": 0.0034708845979872227,
+   "val ROC-AUC": 0.6749265503872469,
+   "search s": 1.1417537789998278,
+   "best parameters": "criterion=gini, max_depth=12, min_samples_leaf=88"
+  },
+  "SVM, linear kernel": {
+   "CV default": 0.32345952967580266,
+   "CV tuned": 0.3514970192703238,
+   "sd": 0.01581331762506928,
+   "gain": 0.028037489594521126,
+   "validation": 0.29411564473584256,
+   "CV - val": 0.05738137453448122,
+   "val ROC-AUC": 0.5621148071168928,
+   "search s": 20.144376126000225,
+   "best parameters": "C=0.00121"
+  }
+ },
+ "fold_top3": {
+  "Random forest": [
+   0.3925593365944266,
+   0.4417093351213298,
+   0.4505251508355066,
+   0.4441853062388738,
+   0.45284681358777107
+  ],
+  "Logistic regression": [
+   0.39654478790443715,
+   0.41914724704255096,
+   0.45737927066982187,
+   0.4633807602600357,
+   0.4231100869569247
+  ],
+  "Gradient boosting": [
+   0.38756823991465383,
+   0.4299560218508476,
+   0.45955048908467855,
+   0.4202664104973167,
+   0.4370785022024644
+  ],
+  "Random forest - Logistic regression": [
+   -0.003985451310010546,
+   0.022562088078778852,
+   -0.006854119834315275,
+   -0.019195454021161906,
+   0.029736726630846366
+  ],
+  "Random forest - Gradient boosting": [
+   0.004991096679772766,
+   0.011753313270482235,
+   -0.009025338249171955,
+   0.02391889574155709,
+   0.015768311385306655
+  ]
+ },
+ "twist": {
+  "Logistic regression | none": {
+   "Brier": 0.15723967287271629,
+   "PR-AUC sd": 0.027973724409889204,
+   "F2": 0.1557499641325736,
+   "PR-AUC": 0.43191243056675405,
+   "ROC-AUC": 0.6921901712889224,
+   "precision": 0.6199286152892292,
+   "recall": 0.13121369294605809
+  },
+  "Logistic regression | class weights": {
+   "Brier": 0.21855805794292843,
+   "PR-AUC sd": 0.027226299902570587,
+   "F2": 0.5227716624946869,
+   "PR-AUC": 0.4312528423550394,
+   "ROC-AUC": 0.6921258747725227,
+   "precision": 0.3576280074062995,
+   "recall": 0.5913831258644537
+  },
+  "Logistic regression | random oversampling": {
+   "Brier": 0.21860422647714098,
+   "PR-AUC sd": 0.025430093446117814,
+   "F2": 0.5231257359935985,
+   "PR-AUC": 0.43107573622878254,
+   "ROC-AUC": 0.6911465017997369,
+   "precision": 0.3582323104721389,
+   "recall": 0.5913865836791149
+  },
+  "Logistic regression | random undersampling": {
+   "Brier": 0.21969501409762912,
+   "PR-AUC sd": 0.02920569095272201,
+   "F2": 0.5188727259219182,
+   "PR-AUC": 0.4277911983204305,
+   "ROC-AUC": 0.6895258192743586,
+   "precision": 0.34989757967625346,
+   "recall": 0.5905636237897649
+  },
+  "Logistic regression | SMOTE": {
+   "Brier": 0.21936752753973843,
+   "PR-AUC sd": 0.02984560183957259,
+   "F2": 0.5329347432558018,
+   "PR-AUC": 0.42647351142876627,
+   "ROC-AUC": 0.6902173539158691,
+   "precision": 0.3559636436795416,
+   "recall": 0.6088208852005532
+  },
+  "Random forest | none": {
+   "Brier": 0.15701326294595425,
+   "PR-AUC sd": 0.025004922512249755,
+   "F2": 0.19284069346929344,
+   "PR-AUC": 0.4364195922764852,
+   "ROC-AUC": 0.6955708501635893,
+   "precision": 0.5841037869734846,
+   "recall": 0.16529045643153525
+  },
+  "Random forest | class weights": {
+   "Brier": 0.19907447224020647,
+   "PR-AUC sd": 0.019617599075205133,
+   "F2": 0.48661984141011916,
+   "PR-AUC": 0.4345136991428083,
+   "ROC-AUC": 0.6929048256115515,
+   "precision": 0.39442606407135555,
+   "recall": 0.5174446749654219
+  },
+  "Random forest | random oversampling": {
+   "Brier": 0.18965710416105402,
+   "PR-AUC sd": 0.024853557551454533,
+   "F2": 0.45189363254321346,
+   "PR-AUC": 0.4289107080550604,
+   "ROC-AUC": 0.6894903788049532,
+   "precision": 0.41269391074074635,
+   "recall": 0.463454356846473
+  },
+  "Random forest | random undersampling": {
+   "Brier": 0.22183996517562682,
+   "PR-AUC sd": 0.009363961761416996,
+   "F2": 0.5228300129642861,
+   "PR-AUC": 0.4170575857393944,
+   "ROC-AUC": 0.6871611062654192,
+   "precision": 0.3430821015795737,
+   "recall": 0.6021749654218534
+  },
+  "Random forest | SMOTE": {
+   "Brier": 0.1807332422809776,
+   "PR-AUC sd": 0.018821631567010378,
+   "F2": 0.4275766579096416,
+   "PR-AUC": 0.4256747805414327,
+   "ROC-AUC": 0.6899656323109286,
+   "precision": 0.4221167626353754,
+   "recall": 0.42941562932226834
+  },
+  "SVM, linear kernel | none": {
+   "PR-AUC sd": 0.017679826579725222,
+   "F2": 0.0,
+   "PR-AUC": 0.3514970192703238,
+   "ROC-AUC": 0.6142803075420897,
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "SVM, linear kernel | class weights": {
+   "PR-AUC sd": 0.01969459897633063,
+   "F2": 0.506433196897895,
+   "PR-AUC": 0.4173552700819155,
+   "ROC-AUC": 0.6851089456441763,
+   "precision": 0.35490041679088163,
+   "recall": 0.5672856154910096
+  },
+  "SVM, linear kernel | random oversampling": {
+   "PR-AUC sd": 0.018764637362052066,
+   "F2": 0.5070212160016336,
+   "PR-AUC": 0.4180229976894214,
+   "ROC-AUC": 0.6855937337864877,
+   "precision": 0.3523097877294282,
+   "recall": 0.569768326417704
+  },
+  "SVM, linear kernel | random undersampling": {
+   "PR-AUC sd": 0.01941558384398506,
+   "F2": 0.5042149291605671,
+   "PR-AUC": 0.41376038546151966,
+   "ROC-AUC": 0.682138369657525,
+   "precision": 0.34837936105242984,
+   "recall": 0.568143153526971
+  },
+  "SVM, linear kernel | SMOTE": {
+   "PR-AUC sd": 0.02172176643181338,
+   "F2": 0.51359959690734,
+   "PR-AUC": 0.4196385186945091,
+   "ROC-AUC": 0.6873948773504357,
+   "precision": 0.35299062526097114,
+   "recall": 0.5797372060857539
+  }
+ },
+ "ops_val": {
+  "none, t = 0.5": {
+   "threshold": 0.5,
+   "flagged": 0.04601571268237935,
+   "recall": 0.12468827930174564,
+   "precision": 0.6097560975609756,
+   "F2": 0.14827995255041518,
+   "mean probability": 0.22578097482574563
+  },
+  "class weights, t = 0.5": {
+   "threshold": 0.5,
+   "flagged": 0.38215488215488214,
+   "recall": 0.6209476309226932,
+   "precision": 0.3656387665198238,
+   "F2": 0.5448577680525164,
+   "mean probability": 0.46995607086547536
+  },
+  "random oversampling, t = 0.5": {
+   "threshold": 0.5,
+   "flagged": 0.38103254769921435,
+   "recall": 0.6109725685785536,
+   "precision": 0.36082474226804123,
+   "F2": 0.5365746824353921,
+   "mean probability": 0.470304874788738
+  },
+  "random undersampling, t = 0.5": {
+   "threshold": 0.5,
+   "flagged": 0.377665544332211,
+   "recall": 0.6109725685785536,
+   "precision": 0.3640416047548291,
+   "F2": 0.5379885814668424,
+   "mean probability": 0.46865409365608274
+  },
+  "SMOTE, t = 0.5": {
+   "threshold": 0.5,
+   "flagged": 0.3939393939393939,
+   "recall": 0.6184538653366584,
+   "precision": 0.35327635327635326,
+   "F2": 0.5377276669557676,
+   "mean probability": 0.46935158030844054
+  },
+  "no rebalancing, t with the best F2": {
+   "threshold": 0.1439111312466714,
+   "flagged": 0.712682379349046,
+   "recall": 0.8902743142144638,
+   "precision": 0.2811023622047244,
+   "F2": 0.6210855949895615
+  },
+  "no rebalancing, same share as McCabe": {
+   "threshold": 0.32620978551488694,
+   "flagged": 0.17732884399551066,
+   "recall": 0.3690773067331671,
+   "precision": 0.46835443037974683,
+   "F2": 0.3854166666666667
+  },
+  "McCabe rule v(g) > 10": {
+   "flagged": 0.17732884399551066,
+   "recall": 0.32917705735660846,
+   "precision": 0.4177215189873418,
+   "F2": 0.34375
+  },
+  "flag every function": {
+   "flagged": 1.0,
+   "recall": 1.0,
+   "precision": 0.2250280583613917,
+   "F2": 0.5921441228588304
+  }
+ },
+ "thresholds": {
+  "t_f2": 0.1439111312466714,
+  "t_budget": 0.32620978551488694
+ },
+ "intercept": {
+  "plain": -1.3662836036217756,
+  "weighted": -0.12910324007458376,
+  "log_ratio": 1.2355294160867631,
+  "slope_corr": 0.9979320041853473
+ },
+ "ranking_test": {
+  "final model": {
+   "PR-AUC": 0.4170269478392651,
+   "ROC-AUC": 0.6981205485966258,
+   "Brier": 0.15799948210777334
+  },
+  "McCabe v(g) as a score": {
+   "PR-AUC": 0.34846538693448126,
+   "ROC-AUC": 0.6344328322183435
+  },
+  "dummy (defect rate)": {
+   "PR-AUC": 0.22546270330902973,
+   "ROC-AUC": 0.5,
+   "Brier": 0.17462935936938562
+  }
+ },
+ "ops_test": {
+  "main": {
+   "flagged": 0.17162086371284352,
+   "recall": 0.3308457711442786,
+   "precision": 0.434640522875817,
+   "F2": 0.34743991640543365
+  },
+  "f2": {
+   "flagged": 0.6948962422882782,
+   "recall": 0.8706467661691543,
+   "precision": 0.2824858757062147,
+   "F2": 0.6146821215314365
+  },
+  "mccabe": {
+   "flagged": 0.18283791362871565,
+   "recall": 0.31840796019900497,
+   "precision": 0.39263803680981596,
+   "F2": 0.3309203722854188
+  },
+  "all": {
+   "flagged": 1.0,
+   "recall": 1.0,
+   "precision": 0.22546270330902973,
+   "F2": 0.5927455028015335
+  }
+ },
+ "ci": {
+  "PR-AUC, final model": [
+   0.3699635760537829,
+   0.46841498117590374
+  ],
+  "PR-AUC, McCabe": [
+   0.3092234617784666,
+   0.39369816889040765
+  ],
+  "PR-AUC difference": [
+   0.03861613754567144,
+   0.0986982580947417
+  ],
+  "recall, final model (McCabe share)": [
+   0.2843104399936918,
+   0.37831182317163625
+  ],
+  "recall, McCabe rule": [
+   0.2746953051500713,
+   0.363855421686747
+  ],
+  "recall difference": [
+   -0.025192105347065022,
+   0.04895149953139644
+  ]
+ },
+ "confusion": {
+  "tp": 133,
+  "fp": 173,
+  "fn": 269,
+  "tn": 1208
+ },
+ "learning": {
+  "Logistic regression": {
+   "first_n": 427,
+   "first_val": 0.40100755833477447,
+   "last_n": 4276,
+   "last_val": 0.43206262053807654,
+   "last_train": 0.43895384403980275
+  },
+  "Random forest": {
+   "first_n": 427,
+   "first_val": 0.38376576175655813,
+   "last_n": 4276,
+   "last_val": 0.4364377507127154,
+   "last_train": 0.7758031853792929
+  }
+ },
+ "importance": {
+  "Halstead not measured (flag)": 0.0012171367706373642,
+  "control flow: v(g), ev(g), iv(g), branchCount": 0.01309338736519249,
+  "size in tokens: operators, operands": 0.015502076189836636,
+  "comment and blank lines": 0.03933153073829394,
+  "size in lines: loc, lOCode": 0.12608324391538367
+ },
+ "base_ap_val": 0.41665639910237534,
+ "coef": {
+  "total_Opnd": -0.8749615064786205,
+  "lOCode": -0.23979417735991398,
+  "branchCount": -0.23679192271319893,
+  "lOComment": -0.045203832655298634,
+  "uniq_Op": -0.04410410013515426,
+  "halstead_missing": 0.03736024622618194,
+  "ev(g)": 0.0665487187725557,
+  "iv(g)": 0.0752219523210762,
+  "locCodeAndComment": 0.09874568803465368,
+  "v(g)": 0.2587829035008858,
+  "lOBlank": 0.26113912895495933,
+  "total_Op": 0.29777787185088483,
+  "uniq_Opnd": 0.5409818708453955,
+  "loc": 0.6109230050583098
+ },
+ "errors": {
+  "correctly clean (TN)": {
+   "functions": 1208.0,
+   "median_loc": 22.0,
+   "median_vg": 3.0,
+   "halstead_not_measured": 0.07698675496688742,
+   "label_conflict": 25.0
+  },
+  "false alarm (FP)": {
+   "functions": 173.0,
+   "median_loc": 93.0,
+   "median_vg": 12.0,
+   "halstead_not_measured": 0.24855491329479767,
+   "label_conflict": 1.0
+  },
+  "found (TP)": {
+   "functions": 133.0,
+   "median_loc": 129.0,
+   "median_vg": 17.0,
+   "halstead_not_measured": 0.20300751879699247,
+   "label_conflict": 1.0
+  },
+  "missed (FN)": {
+   "functions": 269.0,
+   "median_loc": 29.0,
+   "median_vg": 4.0,
+   "halstead_not_measured": 0.10037174721189591,
+   "label_conflict": 20.0
+  }
+ },
+ "by_size": {
+  "≤ 13": {
+   "functions": 380.0,
+   "defective": 40.0,
+   "defect rate": 0.10526315789473684,
+   "defects found (recall)": 0.0,
+   "clean flagged (false-alarm rate)": 0.0
+  },
+  "14–22": {
+   "functions": 345.0,
+   "defective": 52.0,
+   "defect rate": 0.15072463768115943,
+   "defects found (recall)": 0.0,
+   "clean flagged (false-alarm rate)": 0.0
+  },
+  "23–34": {
+   "functions": 346.0,
+   "defective": 66.0,
+   "defect rate": 0.1907514450867052,
+   "defects found (recall)": 0.0,
+   "clean flagged (false-alarm rate)": 0.0035714285714285713
+  },
+  "35–64": {
+   "functions": 358.0,
+   "defective": 95.0,
+   "defect rate": 0.26536312849162014,
+   "defects found (recall)": 0.11578947368421053,
+   "clean flagged (false-alarm rate)": 0.12167300380228137
+  },
+  "65–1411": {
+   "functions": 354.0,
+   "defective": 149.0,
+   "defect rate": 0.4209039548022599,
+   "defects found (recall)": 0.8187919463087249,
+   "clean flagged (false-alarm rate)": 0.6829268292682927
+  }
+ },
+ "effort_at20": {
+  "model risk per line": 0.3826662143826324,
+  "model risk": 0.09693659362760668,
+  "McCabe v(g)": 0.09950248756218906,
+  "size, largest first": 0.06857507335119277
+ },
+ "rho": {
+  "total_Opnd_label": 0.23130063209997054,
+  "total_Opnd_loc": 0.9295396284076899,
+  "total_Opnd_uniq_Opnd": 0.9282412166687294,
+  "vg_loc": 0.7718946861191415
+ },
+ "small_missed": {
+  "defective": 158,
+  "groups": [
+   "≤ 13",
+   "14–22",
+   "23–34"
+  ]
+ },
+ "refit_seconds": {
+  "Random forest": 2.5564656257629395,
+  "Logistic regression": 0.09307742118835449,
+  "Gradient boosting": 0.902367353439331
+ }
+}
