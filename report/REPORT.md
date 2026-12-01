@@ -4,7 +4,7 @@
 
 **Murad Babayev** · group M636i · Machine Learning, AZTU master's programme · December 2026  
 Code and data: <https://github.com/XENOPHIR/SOFTWARE-DEFECT-PREDICTION> – the notebook
-`SOFTWARE-DEFECT-PREDICTION.ipynb` reproduces every number and figure of this report (fixed seed 42).
+`SOFTWARE-DEFECT-PREDICTION.ipynb` reproduces every number and figure of this report (fixed seed 42; for the tuned linear SVM see Section 4).
 
 </div>
 
@@ -129,7 +129,9 @@ Tuning helped the families with poor defaults most (k-NN, linear SVM, boosting, 
 together: the best three lie within 0.01 PR-AUC, less than half a standard deviation over the folds. The
 validation scores confirm the CV ranking with small drops (at most 0.017), the expected optimism of picking
 the best of 20 candidates – except for the linear SVM, which drops by 0.057 to 0.294
-(ROC-AUC 0.56) and stays below the McCabe rule.
+(ROC-AUC 0.56) and stays below the McCabe rule. Its search is also the only unstable result: a
+rerun on another machine chose a different C and gave a validation PR-AUC about 0.04 higher, while every other
+number of the report was reproduced exactly.
 
 **Choice: logistic regression** (`C=1.27, l1_ratio=0.44`). The forest leads by 0.004 in CV and
 0.013 on validation, but the lead does not hold fold by fold: on the paired folds the forest is

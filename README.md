@@ -59,7 +59,8 @@ jupyter notebook SOFTWARE-DEFECT-PREDICTION.ipynb
 
 Then run **Kernel → Restart & Run All** (about 5 minutes on two CPU cores; the hyperparameter search takes
 most of it). The notebook reads `data/jm1.arff` from this repository, so no download is needed. All random
-seeds are fixed (`RANDOM_STATE = 42`), so every number and figure in the report is reproduced by one full run.
+seeds are fixed (`RANDOM_STATE = 42`), so every number and figure in the report is reproduced by one full run (the only exception is the tuned
+linear SVM, whose search can pick a different C on another machine; see Section 4 of the report).
 The last cell writes `report/numbers.json`; after that
 
 ```bash
